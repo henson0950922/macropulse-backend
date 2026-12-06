@@ -1,5 +1,5 @@
 const nodemailer = require('nodemailer');
-﻿require('dotenv').config();
+﻿require('dotenv').config();localhost:3000=
 const express = require('express');
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
@@ -248,13 +248,16 @@ app.put('/api/logs/:date', authMiddleware, async (req, res) => {
 const port = process.env.PORT || 3000;
 
 async function sendResetEmail(toEmail, verifyCode) {
-  const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-      user: process.env.GMAIL_USER,
-      pass: process.env.GMAIL_APP_PASSWORD
-    }
-  });
+ const transporter = nodemailer.createTransport({
+  host: 'smtp.gmail.com',
+  port: 465,
+  secure: true,
+  auth: {
+    user: process.env.GMAIL_USER,
+    pass: process.env.GMAIL_APP_PASSWORD
+  },
+  connectionTimeout: 10000
+});
   await transporter.sendMail({
     from: process.env.GMAIL_USER,
     to: toEmail,
