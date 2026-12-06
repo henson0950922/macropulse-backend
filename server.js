@@ -1,5 +1,5 @@
 const nodemailer = require('nodemailer');
-﻿require('dotenv').config();localhost:3000=
+﻿require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
